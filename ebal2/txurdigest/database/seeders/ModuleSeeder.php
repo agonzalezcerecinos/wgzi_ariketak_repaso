@@ -56,12 +56,6 @@ class ModuleSeeder extends Seeder
         ]);
 
         Module::create([
-            'name' => 'Zerbitzari-inguruneko web-garapena',
-            'code' => 'WGZI',
-            'teacher_id' => '4',
-        ]);
-
-        Module::create([
             'name' => 'Bezero-inguruneko web-garapena',
             'code' => 'WGBI',
             'teacher_id' => '5',

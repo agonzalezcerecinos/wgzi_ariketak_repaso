@@ -4,14 +4,14 @@
 
 @section('content')
     <h1>Moduloak</h1>
-    <a href="{{ route('teachers.create') }}">Modulo berria</a>
+    <a href="{{ route('modules.create') }}">Modulo berria</a>
     @if (session('status'))
     <p class="status">{{ session('status') }}</p>        
     @endif
     <ul>
         @forelse ($modules as $module)
             <li>
-                <a href="#">{{ $module->name }}</a>
+                <a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a>
                 · {{ $module->code }}
             </li>
         @empty

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Module;
+use App\Models\Teacher;
 use Illuminate\Http\Request;
 
 class ModuleController extends Controller
@@ -12,7 +13,8 @@ class ModuleController extends Controller
      */
     public function index()
     {
-        $modules = Module::with('teacher')->orderBy('name')->get();
+        $modules = Module::with('teacher')->orderBy('name')->paginate(4);
+
         return view('modules.index', compact('modules'));
     }
 
@@ -21,7 +23,9 @@ class ModuleController extends Controller
      */
     public function create()
     {
-        //
+
+        $teachers = Teacher::orderBy('name')->get();
+        return view('modules.create', compact('teachers'));
     }
 
     /**
@@ -29,7 +33,15 @@ class ModuleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'code' => ['required', 'string', 'max:10'],
+            'teacher_id' => ['required', 'integer', 'exists:teachers,id'],
+        ]);
+
+        $module = Module::create($validated);
+
+        return to_route('modules.show', $module)->with('status', 'Moduloa gorde da');
     }
 
     /**
@@ -37,7 +49,7 @@ class ModuleController extends Controller
      */
     public function show(Module $module)
     {
-        //
+        return view('modules.show', compact('module'));
     }
 
     /**

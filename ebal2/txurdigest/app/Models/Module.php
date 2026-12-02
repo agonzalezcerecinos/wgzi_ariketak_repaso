@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Module extends Model
 {
     use HasFactory;
-    protected $fillable = ['name', 'email', 'birth_date', 'city'];
+    protected $fillable = ['name', 'code', 'teacher_id'];
 
     public function teacher()
     {
