@@ -1,16 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+@section('title', 'Hasiera')
 
-<body>
-    
-    <p> Kaixo bistatik (Home - index)</p>
+@section('content')
+    <section class="home-hero">
+        <p class="home-hero__eyebrow">Kaixo, ongi etorri</p>
+        <h1>Nire bloga</h1>
+        <p class="home-hero__description">
+            Ideiak eta esperientziak partekatzeko nire txokoa.
+        </p>
+    </section>
 
-</body>
 
-</html>
+
+    <x-alert type="danger">
+        <x-slot:title>
+            Hau da Titulua
+        </x-slot:title>
+
+        Egiaztatu sartutako datuak.
+
+    </x-alert>
+
+    <x-alert2 type="success">
+        Datuak ondo gorde dira.
+    </x-alert2>
+
+@endsection
