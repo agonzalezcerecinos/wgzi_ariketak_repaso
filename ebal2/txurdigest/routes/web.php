@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ModuleController;
 use Illuminate\Support\Facades\Route;
@@ -32,7 +33,23 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
 
-Route::get('/students/{student}/delete', [StudentController::class, 'delete'])->name('students.delete');    
+Route::get('/students/{student}/delete', [StudentController::class, 'delete'])->name('students.delete');
+
+Route::get('/teachers/{teacher}/delete', [TeacherController::class, 'delete'])->name('teachers.delete');
+
+
+Route::get('/modules/{module}/delete', [ModuleController::class, 'delete'])->name('modules.delete');
+
+
+
+Route::get('/students/{student}/enrollments/edit', [EnrollmentController::class, 'edit'])
+    ->name('students.enrollments.edit');
+
+Route::put('/students/{student}/enrollments', [EnrollmentController::class, 'update'])
+    ->name('students.enrollments.update');
+
+Route::get('/students/{student}/notes_modules', [StudentController::class, 'notes_modules'])->name('students.notes_modules');
+
 
 // Ikasleen CRUD ibilbideak
 Route::resource('students', StudentController::class);

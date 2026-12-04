@@ -11,6 +11,18 @@
     <p>Helbide elektronikoa: {{ $student->email }}</p>
     <p>Jaiotze-data: {{ $student->birth_date }}</p>
     <p>Udalerria: {{ $student->city }}</p>
+
+    <h2>Matrikulatutako moduluak</h2>
+    <ul>
+        @forelse ($student->modules as $module)
+            <li><a href="{{ route('modules.show', $module) }}">{{ $module->name }}</a></li>
+        @empty
+            <li>Ikaslea ez dago inongo modulutan matrikulatuta.</li>
+        @endforelse
+    </ul>
+
+    <a href="{{ route('students.notes_modules', $student) }}">Moduluen notak</a>
+    <a href="{{ route('students.enrollments.edit', $student) }}">Matrikulak editatu</a>
     <a href="{{ route('students.edit', $student) }}">Editatu</a>
     <a href="{{ route('students.delete', $student) }}">Ezabatu</a>
     <a href="{{ route('students.index') }}">Itzuli zerrendara</a>

@@ -19,8 +19,8 @@
             <li>Irakasleak ez du modulurik esleituta.</li>
         @endforelse
     </ul>
-    {{-- <a href="{{ route('students.edit', $student) }}">Editatu</a>
-    <a href="{{ route('students.delete', $student) }}">Ezabatu</a> --}}
+    <a href="{{ route('teachers.edit', $teacher) }}">Editatu</a>
+    <a href="{{ route('teachers.delete', $teacher) }}">Ezabatu</a>
     <a href="{{ route('teachers.index') }}">Itzuli zerrendara</a>
 
 @endsection

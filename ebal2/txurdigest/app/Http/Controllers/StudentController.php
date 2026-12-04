@@ -108,4 +108,9 @@ class StudentController extends Controller
 
         return to_route('students.index')->with('status', 'Ikaslea ezabatu da.');
     }
+
+    public function notes_modules(Student $student): View
+    {
+        return view('students.notes_modules', compact('student'));
+    }
 }

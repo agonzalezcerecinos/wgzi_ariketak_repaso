@@ -5,7 +5,7 @@
 
 <div>
     <label for="code">Kodea: </label>
-    <input type="text" name="code" id="code" value="{{ old('code', $modules->code ?? '') }}" required maxlength="10">
+    <input type="text" name="code" id="code" value="{{ old('code', $module->code ?? '') }}" required maxlength="10">
 </div>
 
 <div>

@@ -1,12 +1,18 @@
 <?php
 
-    namespace App\Models;
+namespace App\Models;
 
-    use Illuminate\Database\Eloquent\Factories\HasFactory;
-    use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
-    class Student extends Model
+class Student extends Model
+{
+    use HasFactory;
+    protected $fillable = ['name', 'email', 'birth_date', 'city'];
+
+    public function modules()
     {
-        use HasFactory;
-        protected $fillable = ['name', 'email', 'birth_date' , 'city'];
+        return $this->belongsToMany(Module::class)
+            ->withPivot('grade');
     }
+}

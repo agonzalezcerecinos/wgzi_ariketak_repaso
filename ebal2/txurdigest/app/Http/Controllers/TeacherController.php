@@ -53,7 +53,7 @@ class TeacherController extends Controller
      */
     public function edit(Teacher $teacher)
     {
-        //
+        return view('teachers.edit', compact('teacher'));
     }
 
     /**
@@ -61,14 +61,28 @@ class TeacherController extends Controller
      */
     public function update(Request $request, Teacher $teacher)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:255', 'unique:teachers,email']
+        ]);
+
+        $teacher->update($validated);
+
+        return to_route('teachers.show', $teacher)->with('status', 'Irakaslea editatu da.');
     }
+
+    public function delete(Teacher $teacher)
+    {
+        return view('teachers.delete', compact('teacher'));
+    }
+
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Teacher $teacher)
     {
-        //
+        $teacher->delete();
+        return to_route('teachers.index')->with('status', 'Irakaslea ezabatu da.');
     }
 }
